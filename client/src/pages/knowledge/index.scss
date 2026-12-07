@@ -1,0 +1,278 @@
+@import '../../styles/tokens.scss';
+
+.knowledge {
+  padding: 78px 16px calc(40px + env(safe-area-inset-bottom));
+  padding-top: max(78px, calc(env(safe-area-inset-top) + 32px));
+  gap: 0;
+}
+
+.kb-hero {
+  margin-bottom: 14px;
+
+  .kb-kicker {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: $light-muted;
+  }
+
+  .kb-title {
+    display: block;
+    margin-top: 6px;
+    font-size: 26px;
+    line-height: 1.2;
+    color: $ink;
+  }
+
+  .kb-sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: $muted;
+  }
+}
+
+.kb-upload-card {
+  padding: 14px;
+  border: $border;
+  border-radius: $radius;
+  background: $yellow;
+  box-shadow: $shadow-hard;
+
+  .kb-quota-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kb-quota {
+    font-family: $font-mono;
+    font-size: 15px;
+    font-weight: 800;
+    color: $ink;
+  }
+
+  .kb-quota-hint {
+    font-size: 11px;
+    color: rgba(31, 27, 22, 0.65);
+  }
+
+  .kb-upload-btn {
+    margin-top: 12px;
+    padding: 12px;
+    border: $border-thin;
+    border-radius: 12px;
+    background: $white;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 900;
+    color: $ink;
+    box-shadow: $shadow-btn;
+
+    &.off {
+      opacity: 0.6;
+    }
+  }
+
+  .kb-formats,
+  .kb-embedding {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(31, 27, 22, 0.7);
+  }
+}
+
+.kb-section {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 22px 0 10px;
+
+  .kb-section-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: $ink;
+  }
+
+  .kb-section-count {
+    font-size: 12px;
+    color: $muted;
+  }
+}
+
+.kb-empty {
+  display: block;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: $muted;
+}
+
+.kb-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px dashed $red;
+  border-radius: 12px;
+  background: $red-bg;
+  font-size: 12px;
+  color: $red;
+
+  .kb-error-retry {
+    font-weight: 800;
+    text-decoration: underline;
+  }
+}
+
+.kb-empty-card {
+  padding: 22px 16px;
+  border: $border-thin;
+  border-radius: $radius;
+  background: $card;
+  text-align: center;
+
+  .kb-empty-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 900;
+    color: $ink;
+  }
+
+  .kb-empty-copy {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: $muted;
+  }
+}
+
+.kb-doc {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: $border-thin;
+  border-radius: 12px;
+  background: $card;
+  box-shadow: $shadow-soft;
+
+  &.failed {
+    border-color: $red;
+    background: $red-bg;
+  }
+
+  .kb-doc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .kb-doc-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: $border-thin;
+    border-radius: 10px;
+    background: $blue-bg;
+    font-family: $font-mono;
+    font-size: 11px;
+    font-weight: 800;
+    color: $ink;
+  }
+
+  .kb-doc-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kb-doc-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: $ink;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kb-doc-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: $muted;
+  }
+
+  .kb-status {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+
+    &.ready {
+      background: $green-bg;
+      color: $green;
+    }
+
+    &.processing {
+      background: $blue-bg;
+      color: $blue-deep;
+    }
+
+    &.failed {
+      background: $white;
+      color: $red;
+    }
+  }
+
+  .kb-doc-error {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: $red;
+  }
+
+  .kb-doc-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .kb-action {
+    font-size: 12px;
+    font-weight: 800;
+    color: $blue-deep;
+
+    &.danger {
+      color: $red;
+    }
+  }
+}
+
+.kb-cta {
+  margin-top: 18px;
+  padding: 14px;
+  border: $border;
+  border-radius: $radius;
+  background: $ink;
+  color: $white;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: $shadow-hard;
+}
+
+.kb-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: $light-muted;
+  text-align: center;
+}

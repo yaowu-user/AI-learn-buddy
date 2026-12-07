@@ -1,0 +1,811 @@
+@import '../../styles/tokens.scss';
+
+.me {
+  /* 顶部至少留出胶囊/状态栏空间，避免头像贴着屏幕顶部 */
+  padding: 78px 16px calc(84px + env(safe-area-inset-bottom));
+  padding-top: max(78px, calc(env(safe-area-inset-top) + 32px));
+  gap: 0;
+}
+
+/* ---------- 顶部资料 ---------- */
+
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f5b03e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(245, 176, 62, 0.28);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 微信头像选择按钮：去掉小程序 button 默认样式，保留头像圆形外观 */
+.avatar-btn {
+  padding: 0;
+  margin: 0;
+  border: none;
+  line-height: 1;
+
+  &::after {
+    border: none;
+  }
+
+  &[disabled] {
+    opacity: 0.65;
+  }
+}
+
+.avatar-char {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.nickname {
+  font-size: 19px;
+  font-weight: 900;
+  color: $ink;
+  margin-top: 10px;
+  line-height: 1.3;
+}
+
+.tagline {
+  font-size: 16px;
+  color: #9b958a;
+  margin-top: 6px;
+}
+
+.avatar-hint {
+  margin-top: 6px;
+  padding: 3px 10px;
+  border: 1.5px dashed $yellow-deep;
+  border-radius: 999px;
+  background: #fff6e2;
+  color: #b97713;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.login-pill {
+  margin-top: 10px;
+  border: 1.5px solid #f5b03e;
+  border-radius: 999px;
+  background: #fff6e2;
+  color: #b97713;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.edit-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.nickname-input {
+  width: 62%;
+  height: 32px;
+  min-height: 32px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  border-bottom: 2px dashed $line;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mini-btn {
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 15px;
+  font-weight: 800;
+  background: #f2ebdd;
+  color: $ink;
+
+  &.ok {
+    background: #f5b03e;
+    color: #ffffff;
+  }
+}
+
+/* ---------- 错误态 ---------- */
+
+.error-card {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1.5px dashed $red;
+  border-radius: 12px;
+  background: #fff3f0;
+  box-shadow: none;
+}
+
+.error-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  color: #8f2a24;
+}
+
+.error-copy {
+  display: block;
+  font-size: 14px;
+  color: #8f2a24;
+  margin: 4px 0 8px;
+  line-height: 1.5;
+}
+
+/* ---------- 统计 ---------- */
+
+.stats-card {
+  display: flex;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 2px 18px;
+  margin-top: 20px;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.06);
+}
+
+.stat-col {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 31.5px;
+  font-weight: 900;
+  color: #f08a2c;
+  line-height: 1.15;
+}
+
+.stat-label {
+  display: block;
+  font-size: 14px;
+  color: #9b958a;
+  margin-top: 4px;
+}
+
+/* ---------- 经验值 ---------- */
+
+.xp-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 16px 16px;
+  margin-top: 14px;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.06);
+}
+
+.xp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.xp-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.xp-label {
+  font-size: 18px;
+  font-weight: 900;
+  color: $ink;
+}
+
+.xp-meta {
+  font-size: 13px;
+  color: #9b958a;
+  margin-top: 4px;
+}
+
+.xp-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f5b03e;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.xp-star {
+  font-size: 20px;
+}
+
+.xp-track {
+  height: 6px;
+  background: #f4ecdc;
+  border-radius: 999px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: #f5b03e;
+  border-radius: 999px;
+}
+
+.xp-tip {
+  display: block;
+  font-size: 12px;
+  color: #b3ab9c;
+  margin-top: 7px;
+}
+
+/* ---------- 每日签到 ---------- */
+
+.signin-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.06);
+}
+
+.signin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.signin-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.signin-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: $ink;
+}
+
+.signin-sub {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #9b958a;
+}
+
+.coin-pill {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 12px;
+  border: 1.5px solid #f5c76b;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #b97713;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+
+  .coin-dot {
+    font-size: 12px;
+    color: #f5b03e;
+  }
+}
+
+.signin-days {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 10px;
+}
+
+.signin-day {
+  flex: 1;
+  padding: 7px 0 6px;
+  border: 1.5px dashed #eadfc8;
+  border-radius: 10px;
+  background: #fdf9f0;
+  text-align: center;
+
+  .sd-label {
+    display: block;
+    font-size: 11px;
+    color: #a89f90;
+  }
+
+  .sd-value {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #8e8678;
+  }
+
+  &.done {
+    border-style: solid;
+    border-color: #f5c76b;
+    background: #fff3d6;
+
+    .sd-value {
+      color: #d98a12;
+    }
+  }
+
+  &.today {
+    border: 2px solid #f08a2c;
+    background: #fff7e8;
+
+    .sd-value {
+      color: #f08a2c;
+    }
+  }
+}
+
+.signin-btn {
+  padding: 11px 0;
+  border-radius: 12px;
+  background: #f5b03e;
+  box-shadow: 0 3px 0 #d8971f;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+
+  &.done {
+    background: #f4ecdc;
+    box-shadow: none;
+    color: #a89f90;
+  }
+}
+
+.signin-rule {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #b3ab9c;
+  text-align: center;
+}
+
+/* ---------- 签到成功弹窗 ---------- */
+
+.reward-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(31, 27, 22, 0.45);
+}
+
+.reward-modal {
+  width: 100%;
+  max-width: 320px;
+  padding: 22px 18px 18px;
+  border: $border;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf6, #fff4d8);
+  box-shadow: 5px 6px 0 rgba(31, 27, 22, 0.35);
+  text-align: center;
+  transform: rotate(-1deg);
+
+  .reward-kicker {
+    display: block;
+    font-family: $font-mono;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b3ab9c;
+  }
+
+  .reward-title {
+    display: block;
+    margin-top: 6px;
+    font-size: 26px;
+    font-weight: 900;
+    color: $ink;
+  }
+
+  .reward-coins {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    margin: 10px 0 8px;
+    color: #d98a12;
+
+    .rc-num {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .rc-unit {
+      font-size: 15px;
+      font-weight: 900;
+    }
+  }
+
+  .reward-quote {
+    display: block;
+    padding: 10px 12px;
+    border: 1.5px dashed $ink;
+    border-radius: 12px;
+    background: #ffffff;
+    color: $ink;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .reward-btn {
+    margin-top: 14px;
+    padding: 10px 0;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    background: $yellow;
+    box-shadow: 0 3px 0 $ink;
+    font-size: 15px;
+    font-weight: 900;
+  }
+}
+
+/* ---------- 区块标题 ---------- */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 2px 10px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: $ink;
+}
+
+.section-more {
+  font-size: 14px;
+  color: #9b958a;
+}
+
+/* ---------- 记录卡片 ---------- */
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.record-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.05);
+
+  &.empty {
+    border: 1.5px dashed $line;
+    box-shadow: none;
+  }
+}
+
+.record-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.record-title {
+  font-size: 19px;
+  font-weight: 900;
+  color: $ink;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-meta {
+  font-size: 14px;
+  color: #9b958a;
+}
+
+.record-arrow {
+  font-size: 24px;
+  font-weight: 900;
+  color: #c3bbad;
+}
+
+/* ---------- 薄弱知识点 ---------- */
+
+.weak-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.05);
+}
+
+.weak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff1ec;
+  color: #b5482f;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.weak-count {
+  background: $red;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- 设置 ---------- */
+
+.settings-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.05);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+
+  & + & {
+    border-top: 1px solid #f2ebdd;
+  }
+
+  &.danger .setting-text {
+    color: #c0392b;
+  }
+}
+
+.setting-text {
+  font-size: 17px;
+  font-weight: 700;
+  color: $ink;
+}
+
+.setting-value {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #9b958a;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setting-arrow {
+  font-size: 22px;
+  font-weight: 900;
+  color: #c3bbad;
+  margin-left: 2px;
+}
+
+/* ---------- 小夕陪伴 ---------- */
+
+.companion-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.06);
+}
+
+.cc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: $ink;
+}
+
+.cc-level {
+  padding: 2px 9px;
+  border: 1.5px solid #f5c76b;
+  border-radius: 999px;
+  background: #fff6e2;
+  color: #b97713;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.cc-copy {
+  font-size: 13.5px;
+  color: #9b958a;
+  line-height: 1.5;
+}
+
+.cc-track {
+  height: 6px;
+  background: #f4ecdc;
+  border-radius: 999px;
+  margin-top: 13px;
+  overflow: hidden;
+}
+
+.cc-fill {
+  height: 100%;
+  background: #f5b03e;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.cc-hint {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  color: #b3ab9c;
+}
+
+/* ---------- 小夕日记 ---------- */
+
+.diary-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2px 16px;
+  box-shadow: 0 3px 12px rgba(60, 45, 20, 0.05);
+}
+
+.diary-item {
+  padding: 12px 0;
+
+  & + & {
+    border-top: 1px dashed #f2ebdd;
+  }
+}
+
+.diary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.diary-topic {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: $ink;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diary-score {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #f08a2c;
+}
+
+.diary-line {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #7d766a;
+}
+
+.diary-date {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #b3ab9c;
+}
+
+/* ---------- 小夕贴纸册 ---------- */
+
+.sticker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sticker {
+  width: calc(33.333% - 6px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 10px 6px 9px;
+  border: 1.5px dashed #e6dcc8;
+  border-radius: 14px;
+  background: #faf6ee;
+
+  .sticker-mascot {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+
+  &.on {
+    border-style: solid;
+    border-color: #f5c76b;
+    background: #fff7e6;
+
+    .sticker-mascot {
+      opacity: 1;
+      filter: none;
+    }
+
+    .sticker-name {
+      color: #b97713;
+    }
+  }
+}
+
+.sticker-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #9b958a;
+  line-height: 1.3;
+}
+
+.sticker-desc {
+  font-size: 10.5px;
+  color: #b3ab9c;
+  line-height: 1.4;
+}

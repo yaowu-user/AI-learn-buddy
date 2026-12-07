@@ -1,0 +1,523 @@
+@import '../../styles/tokens.scss';
+
+.quiz {
+  padding-top: max(78px, calc(env(safe-area-inset-top) + 32px));
+}
+
+.loading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: $muted;
+  font-size: 16.5px;
+}
+
+/* ---------- 出题中 ---------- */
+
+.gen-hero {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 8px 0 2px;
+  padding-left: 2px;
+}
+
+.gen-bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: $white;
+  border: $border;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 16.5px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 rgba(31, 27, 22, 0.9);
+  transform: rotate(-2deg);
+  margin-left: 4px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 16px;
+    width: 12px;
+    height: 12px;
+    background: $white;
+    border-left: 2.5px solid $ink;
+    border-bottom: 2.5px solid $ink;
+    transform: rotate(45deg);
+  }
+}
+
+.gen-card {
+  padding: 12px;
+  margin-top: 10px;
+
+  .gen-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+
+  .gen-count {
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+
+  .big {
+    font-family: $font-mono;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .gen-eta {
+    font-size: 13.5px;
+    color: $muted;
+  }
+}
+
+.cold-tip {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  border: 2px dashed $yellow-deep;
+  background: rgba(255, 210, 63, 0.16);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #6b5a2e;
+
+  .cold-star {
+    color: $yellow-deep;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+}
+
+/* ---------- 答题 ---------- */
+
+.daily-cheer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1.5px dashed $ink;
+  border-radius: 11px;
+  background: #fff9e8;
+
+  .dc-tag {
+    flex-shrink: 0;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: $yellow;
+    color: $ink;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .dc-text {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: $ink;
+  }
+}
+
+.qcard {
+  position: relative;
+  padding: 15px 12px 11px;
+  margin-top: 12px;
+
+  .qnum {
+    position: absolute;
+    left: -7px;
+    top: -9px;
+    font-family: $font-mono;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border: $border;
+    border-radius: 7px;
+    padding: 1px 7px;
+    background: $blue;
+    color: $white;
+    transform: rotate(-5deg);
+
+    &.ok {
+      background: $green;
+    }
+
+    &.no {
+      background: $red;
+    }
+  }
+
+  .qkp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .stem {
+    display: block;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.55;
+    margin-top: 3px;
+  }
+}
+
+.opts {
+  margin-top: 9px;
+}
+
+.multi-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 10px 12px;
+  background: $white;
+  border: 2px dashed $ink;
+  border-radius: 12px;
+
+  .multi-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .multi-tip {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: $muted;
+  }
+
+  .multi-clear {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: $blue;
+  }
+
+  .multi-btn {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    background: $orange;
+    font-size: 14px;
+    font-weight: 900;
+    box-shadow: 2px 2px 0 rgba(31, 27, 22, 0.85);
+
+    &.off {
+      background: #efe7d2;
+      border-color: #c9c0ac;
+      box-shadow: none;
+      color: #a79e8b;
+    }
+  }
+}
+
+.quiz-foot {
+  padding-top: 8px;
+
+  .hint {
+    display: block;
+    text-align: center;
+    font-size: 13.5px;
+    color: $muted;
+    margin-bottom: 7px;
+  }
+
+  .foot-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .foot-btns .btn {
+    flex: 1;
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+
+  .foot-btns .grow {
+    flex: 1.6;
+  }
+}
+
+/* ---------- 通关 ---------- */
+
+.win {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 34px;
+
+  .win-tag {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 4px;
+  }
+
+  .win-title-wrap {
+    position: relative;
+    width: 100%;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .burst {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    top: -48px;
+    opacity: 0.95;
+  }
+
+  .win-title {
+    position: relative;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -2px;
+    text-shadow: 3px 3px 0 $yellow;
+    z-index: 1;
+  }
+
+  .win-mascot {
+    margin-top: -2px;
+  }
+
+  .win-stats {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .wstat {
+    background: $white;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 16.5px;
+    font-weight: 900;
+    box-shadow: 2px 2px 0 rgba(31, 27, 22, 0.8);
+
+    &.b {
+      background: $blue-bg;
+    }
+
+    &.p {
+      background: $pink-bg;
+    }
+  }
+
+  .win-copy {
+    font-size: 16.5px;
+    color: $muted;
+    text-align: center;
+    line-height: 1.65;
+    margin: 11px 12px;
+  }
+
+  .win-btn {
+    width: 100%;
+  }
+
+  .ghost {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  .confetti-bit {
+    position: absolute;
+    width: 7px;
+    height: 12px;
+    border: 1.5px solid $ink;
+  }
+}
+
+/* ---------- 失败 ---------- */
+
+.fail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 40px;
+
+  .fail-mascot {
+    margin-top: 8px;
+  }
+
+  .fail-title {
+    font-size: 34px;
+    margin-top: 8px;
+  }
+
+  .fail-copy {
+    font-size: 18px;
+    color: $muted;
+    text-align: center;
+    line-height: 1.65;
+    margin: 8px 18px 0;
+  }
+
+  .fail-detail {
+    display: block;
+    font-size: 15px;
+    color: $light-muted;
+    text-align: center;
+    margin-top: 6px;
+    padding: 0 20px;
+  }
+
+  .fail-btns {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 16px;
+
+    .btn {
+      flex: 1;
+      width: auto;
+    }
+  }
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+
+  .progress-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .progress-buddy {
+    flex-shrink: 0;
+    margin-top: -4px;
+  }
+}
+
+.companion-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 2px;
+  padding: 9px 11px;
+  border: 1.5px solid rgba(31, 27, 22, 0.1);
+  border-radius: 14px;
+  background: #fffdf6;
+  box-shadow: 2px 2px 0 rgba(31, 27, 22, 0.06);
+
+  .cb-avatar {
+    flex-shrink: 0;
+  }
+
+  .cb-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .cb-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cb-name {
+    color: $ink;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .cb-level {
+    color: $muted;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+
+  .cb-mode {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: $yellow;
+    color: $ink;
+    font-size: 9.5px;
+    font-weight: 900;
+  }
+
+  .cb-text {
+    color: rgba(31, 27, 22, 0.82);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+}
+
+.quiz-buddy {
+  position: fixed;
+  right: 8px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+
+  .qb-bubble {
+    pointer-events: none;
+    max-width: 142px;
+    padding: 7px 9px;
+    border: 1.5px solid $ink;
+    border-radius: 10px 10px 2px 10px;
+    background: #fffdf6;
+    box-shadow: 2px 2px 0 rgba(31, 27, 22, 0.12);
+
+    .qb-text {
+      color: $ink;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+  }
+
+  .qb-avatar {
+    pointer-events: auto;
+    flex-shrink: 0;
+  }
+}

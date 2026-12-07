@@ -1,0 +1,274 @@
+@import '../../styles/tokens.scss';
+
+.history {
+  padding-top: max(78px, calc(env(safe-area-inset-top) + 32px));
+}
+
+.history-loading,
+.history-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 30px;
+  gap: 4px;
+}
+
+.history-loading .mono {
+  font-size: 16.5px;
+  color: $muted;
+  margin-top: 6px;
+}
+
+.empty-title {
+  font-size: 24px;
+  margin-top: 6px;
+}
+
+.empty-copy {
+  font-size: 16.5px;
+  color: $muted;
+  text-align: center;
+  margin: 4px 18px 12px;
+  line-height: 1.6;
+}
+
+.history-empty .btn {
+  width: 100%;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.history-buddy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 2px solid $ink;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(31, 27, 22, 0.18);
+}
+
+.hb-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hb-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: $ink;
+}
+
+.hb-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: $muted;
+}
+
+.history-mood {
+  flex-shrink: 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-width: 2px;
+  box-shadow: $shadow-soft;
+}
+
+.score-stamp {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 2px dashed $red;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $red;
+  transform: rotate(-6deg);
+  background: rgba(242, 84, 75, 0.05);
+
+  .score-num {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .score-level {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+}
+
+.item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.item-topic {
+  font-size: 19.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  font-size: 13px;
+  color: $muted;
+  letter-spacing: 0.2px;
+}
+
+.item-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 1px;
+}
+
+.item-arrow {
+  font-size: 18px;
+  font-weight: 900;
+  color: $muted;
+}
+
+.load-more {
+  margin-top: 2px;
+}
+
+/* ---------- 记录管理 ---------- */
+
+.manage-toggle {
+  padding: 4px 10px;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  background: $white;
+  box-shadow: 0 2px 0 rgba(31, 27, 22, 0.25);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  &.active {
+    background: $yellow;
+  }
+}
+
+.manage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 2px;
+
+  .manage-hint {
+    font-family: $font-mono;
+    font-size: 13px;
+    font-weight: 700;
+    color: $muted;
+  }
+
+  .manage-link {
+    font-size: 14px;
+    font-weight: 800;
+    color: $blue-deep;
+  }
+}
+
+.history-item {
+  &.managing {
+    padding-left: 8px;
+  }
+
+  &.selected {
+    background: #fff6d6;
+    border-color: $ink;
+  }
+}
+
+.check-dot {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid $ink;
+  border-radius: 50%;
+  background: $white;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  color: $white;
+
+  &.on {
+    background: $green;
+  }
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.mini-action {
+  padding: 3px 11px;
+  border: 1.5px solid $ink;
+  border-radius: 999px;
+  background: $white;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  &.danger {
+    border-color: $red;
+    background: #fff4f2;
+    color: $red;
+  }
+}
+
+.history.managing {
+  padding-bottom: calc(98px + env(safe-area-inset-bottom));
+}
+
+.manage-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top: $border;
+  background: rgba(255, 248, 231, 0.97);
+
+  .foot-btn {
+    flex: 1;
+    margin-top: 0;
+  }
+
+  .danger {
+    background: $red;
+    color: $white;
+    box-shadow: 0 4px 0 #8f2a24;
+  }
+}

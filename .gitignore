@@ -1,0 +1,17 @@
+.tmp/
+.screenshots/
+.swc/
+.DS_Store
+*.log
+
+# 本地运行时数据（私有知识库文件与 Chroma 向量库）
+server/data/
+
+# 云托管环境变量导入文件（含真实密钥，禁止提交）
+server/.env.cloudrun.json
+
+# 云托管部署压缩包（构建产物）
+server-deploy.zip
+
+# Python 构建产物
+server/build/
